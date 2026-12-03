@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Details</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f4f7fb;
+
+            color: #1f2937;
+        }
+
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1000px;
+
+            margin: 40px auto;
+        }
+
+
+        .header {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.08);
+
+            margin-bottom: 25px;
+        }
+
+
+        .header h1 {
+
+            margin: 0;
+
+            color: #2563eb;
+
+            font-size: 32px;
+        }
+
+
+        .header p {
+
+            margin-top: 10px;
+
+            color: #64748b;
+        }
+
+
+        .card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.08);
+
+            margin-bottom: 25px;
+        }
+
+
+        .card h2 {
+
+            color: #2563eb;
+
+            margin-top: 0;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            padding-bottom: 15px;
+        }
+
+
+        .score-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+        }
+
+
+        .score-box {
+
+            background: #f8fafc;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            text-align: center;
+        }
+
+
+        .score-box h3 {
+
+            margin: 0;
+
+            font-size: 14px;
+
+            color: #64748b;
+        }
+
+
+        .score-value {
+
+            margin-top: 10px;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: #2563eb;
+        }
+
+
+        .rating {
+
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 8px 15px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+
+        .info-row {
+
+            margin-bottom: 15px;
+        }
+
+
+        .label {
+
+            font-weight: bold;
+
+            color: #475569;
+
+            margin-bottom: 5px;
+        }
+
+
+        .value {
+
+            color: #1f2937;
+
+            line-height: 1.6;
+        }
+
+
+        .skills {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 10px;
+        }
+
+
+        .skill {
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            padding: 8px 12px;
+
+            border-radius: 20px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+        }
+
+
+        .missing-skill {
+
+            background: #fef2f2;
+
+            color: #dc2626;
+
+            padding: 8px 12px;
+
+            border-radius: 20px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+        }
+
+
+        .job-description {
+
+            background: #f8fafc;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            line-height: 1.7;
+
+            white-space: pre-wrap;
+        }
+
+
+        .buttons {
+
+            display: flex;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+
+            margin-top: 20px;
+        }
+
+
+        .btn {
+
+            display: inline-block;
+
+            padding: 12px 22px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        .back-btn {
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+
+        .back-btn:hover {
+
+            background: #1d4ed8;
+        }
+
+
+        .home-btn {
+
+            background: #374151;
+
+            color: white;
+        }
+
+
+        .home-btn:hover {
+
+            background: #1f2937;
+        }
+
+
+        @media (max-width: 800px) {
+
+            .score-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .score-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="header">
+
+        <h1>
+            AI Resume Intelligence
+        </h1>
+
+        <p>
+            Detailed Resume Analysis
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         RESUME INFORMATION
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Resume Information
+        </h2>
+
+
+        <div class="info-row">
+
+            <div class="label">
+                Resume Name
+            </div>
+
+            <div class="value">
+                {{ analysis.resume_name }}
+            </div>
+
+        </div>
+
+
+        <div class="info-row">
+
+            <div class="label">
+                Analysis Date
+            </div>
+
+            <div class="value">
+
+                {{ analysis.created_at.strftime('%d-%m-%Y %H:%M') }}
+
+            </div>
+
+        </div>
+
+
+        <div class="info-row">
+
+            <div class="label">
+                Resume Rating
+            </div>
+
+            <div>
+
+                <span class="rating">
+
+                    {{ analysis.resume_rating }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         SCORE SUMMARY
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Score Summary
+        </h2>
+
+
+        <div class="score-grid">
+
+
+            <div class="score-box">
+
+                <h3>
+                    Overall Score
+                </h3>
+
+                <div class="score-value">
+
+                    {{ analysis.overall_score }}%
+
+                </div>
+
+            </div>
+
+
+            <div class="score-box">
+
+                <h3>
+                    Resume Score
+                </h3>
+
+                <div class="score-value">
+
+                    {{ analysis.resume_score }}%
+
+                </div>
+
+            </div>
+
+
+            <div class="score-box">
+
+                <h3>
+                    Job Match
+                </h3>
+
+                <div class="score-value">
+
+                    {{ analysis.job_match_score }}%
+
+                </div>
+
+            </div>
+
+
+            <div class="score-box">
+
+                <h3>
+                    ATS Score
+                </h3>
+
+                <div class="score-value">
+
+                    {{ analysis.ats_score }}%
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         DETECTED SKILLS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Detected Skills
+        </h2>
+
+
+        <div class="skills">
+
+            {% if analysis.detected_skills %}
+
+                {% for skill in analysis.detected_skills.split(',') %}
+
+                    <span class="skill">
+
+                        {{ skill.strip() }}
+
+                    </span>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>
+                    No skills detected.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MISSING SKILLS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Missing Skills
+        </h2>
+
+
+        <div class="skills">
+
+            {% if analysis.missing_skills %}
+
+                {% for skill in analysis.missing_skills.split(',') %}
+
+                    <span class="missing-skill">
+
+                        {{ skill.strip() }}
+
+                    </span>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>
+                    No missing skills identified.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         JOB DESCRIPTION
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Job Description
+        </h2>
+
+
+        <div class="job-description">
+
+            {{ analysis.job_description }}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         NAVIGATION
+         ===================================================== -->
+
+    <div class="buttons">
+
+        <a
+            href="{{ url_for('main.dashboard') }}"
+            class="btn back-btn"
+        >
+
+            ← Back to Dashboard
+
+        </a>
+
+
+        <a
+            href="{{ url_for('main.home') }}"
+            class="btn home-btn"
+        >
+
+            Analyze Another Resume
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

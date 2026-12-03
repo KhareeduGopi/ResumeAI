@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Intelligence - Analysis Result</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+            padding: 0;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background: #f4f7fb;
+
+            color: #1f2937;
+        }
+
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1000px;
+
+            margin: 40px auto;
+        }
+
+
+        /* ====================================================
+           HEADER
+           ==================================================== */
+
+        .header {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.08);
+
+            margin-bottom: 25px;
+        }
+
+
+        .header h1 {
+
+            margin: 0 0 10px 0;
+
+            color: #111827;
+        }
+
+
+        .header p {
+
+            color: #6b7280;
+        }
+
+
+        /* ====================================================
+           CARD
+           ==================================================== */
+
+        .card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.08);
+
+            margin-bottom: 25px;
+        }
+
+
+        h2 {
+
+            color: #1d4ed8;
+
+            border-bottom: 1px solid #ddd;
+
+            padding-bottom: 10px;
+
+            margin-top: 0;
+        }
+
+
+        /* ====================================================
+           RESUME SCORE
+           ==================================================== */
+
+        .score {
+
+            font-size: 50px;
+
+            font-weight: bold;
+
+            color: #2563eb;
+        }
+
+
+        /* ====================================================
+           RESUME SCORE BREAKDOWN
+           ==================================================== */
+
+        .score-row {
+
+            margin: 18px 0;
+        }
+
+
+        .score-label {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 8px;
+
+            font-weight: 600;
+        }
+
+
+        .score-bar {
+
+            width: 100%;
+
+            height: 10px;
+
+            background: #e5e7eb;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+        }
+
+
+        .score-fill {
+
+            height: 100%;
+
+            background: #2563eb;
+
+            border-radius: 10px;
+
+            transition: width 0.8s ease;
+        }
+
+
+        /* ====================================================
+           JOB MATCH SCORE
+           ==================================================== */
+
+        .match {
+
+            font-size: 50px;
+
+            font-weight: bold;
+
+            color: #059669;
+        }
+
+
+        .stats {
+
+            margin-top: 20px;
+
+            line-height: 2;
+
+            font-size: 17px;
+        }
+
+
+        /* ====================================================
+           SKILLS
+           ==================================================== */
+
+        .skill {
+
+            display: inline-block;
+
+            background: #dbeafe;
+
+            color: #1e40af;
+
+            padding: 7px 14px;
+
+            margin: 5px;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+        }
+
+
+        .skill.missing {
+
+            background: #fee2e2;
+
+            color: #991b1b;
+        }
+
+
+        .skill.found {
+
+            background: #d1fae5;
+
+            color: #065f46;
+        }
+
+
+        .skills-list {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+        }
+
+
+        /* ====================================================
+           SKILL GAP
+           ==================================================== */
+
+        .gap {
+
+            background: #f3f4f6;
+
+            padding: 15px;
+
+            margin: 10px 0;
+
+            border-radius: 8px;
+        }
+
+
+        /* ====================================================
+           RECOMMENDATIONS
+           ==================================================== */
+
+        .recommendation {
+
+            background: #fef3c7;
+
+            padding: 15px;
+
+            margin: 10px 0;
+
+            border-radius: 8px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ====================================================
+           JOB-SPECIFIC RECOMMENDATIONS
+           ==================================================== */
+
+        .job-recommendation {
+
+            background: #eff6ff;
+
+            border-left: 5px solid #2563eb;
+
+            padding: 15px;
+
+            margin: 12px 0;
+
+            border-radius: 8px;
+
+            line-height: 1.6;
+        }
+
+
+        .job-recommendation strong {
+
+            color: #1d4ed8;
+        }
+
+
+        /* ====================================================
+           RESUME IMPROVEMENT SUGGESTIONS
+           ==================================================== */
+
+        .improvement {
+
+            background: #fff7ed;
+
+            border-left: 5px solid #f97316;
+
+            padding: 18px;
+
+            margin: 12px 0;
+
+            border-radius: 8px;
+
+            line-height: 1.6;
+        }
+
+
+        .improvement h3 {
+
+            margin-top: 0;
+
+            margin-bottom: 8px;
+
+            color: #c2410c;
+        }
+
+
+        .improvement p {
+
+            margin-bottom: 0;
+
+            color: #374151;
+        }
+
+
+        /* ====================================================
+           RESUME SECTIONS
+           ==================================================== */
+
+        .present {
+
+            color: #059669;
+
+            font-weight: bold;
+        }
+
+
+        .not-present {
+
+            color: #dc2626;
+
+            font-weight: bold;
+        }
+
+
+        /* ====================================================
+           EXTRACTED TEXT
+           ==================================================== */
+
+        pre {
+
+            white-space: pre-wrap;
+
+            word-wrap: break-word;
+
+            background: #f8fafc;
+
+            padding: 20px;
+
+            border-radius: 8px;
+
+            line-height: 1.5;
+
+            overflow-x: auto;
+        }
+
+
+        /* ====================================================
+           BACK BUTTON
+           ==================================================== */
+
+        .back-button {
+
+            display: inline-block;
+
+            background: #2563eb;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 12px 20px;
+
+            border-radius: 7px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .back-button:hover {
+
+            background: #1d4ed8;
+        }
+
+
+        /* ====================================================
+           OVERALL SCORE
+           ==================================================== */
+
+        .overall-card {
+
+            text-align: center;
+        }
+
+
+        .overall-score {
+
+            font-size: 60px;
+
+            font-weight: bold;
+
+            color: #2563eb;
+
+            margin: 20px 0;
+        }
+
+
+        .overall-progress-container {
+
+            width: 100%;
+
+            height: 20px;
+
+            background: #e5e7eb;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            margin-top: 15px;
+        }
+
+
+        .overall-progress-bar {
+
+            height: 100%;
+
+            width: 0%;
+
+            background: #2563eb;
+
+            border-radius: 20px;
+
+            transition: width 0.8s ease;
+        }
+
+
+        .overall-message {
+
+            margin-top: 20px;
+
+            font-size: 17px;
+
+            color: #6b7280;
+        }
+
+        .resume-rating {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 10px 0 20px 0;
+    color: #2563eb;
+}
+/* ====================================================
+   DOWNLOAD PDF REPORT BUTTON
+   ==================================================== */
+
+.download-report-btn {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    padding: 12px 24px;
+
+    background: #2563eb;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+
+.download-report-btn:hover {
+
+    background: #1d4ed8;
+}
+.dashboard-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 24px;
+    background: #111827;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.dashboard-btn:hover {
+    background: #374151;
+}
+
+
+        /* ====================================================
+           JOB MATCH PROGRESS BAR
+           ==================================================== */
+
+        .progress-container {
+
+            width: 100%;
+
+            height: 25px;
+
+            background: #e5e7eb;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            margin-top: 20px;
+        }
+
+
+        .progress-bar {
+
+            height: 100%;
+
+            width: 0%;
+
+            background: #059669;
+
+            border-radius: 20px;
+
+            transition: width 0.8s ease;
+        }
+
+
+        .match-status {
+
+            margin-top: 15px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            color: #059669;
+        }
+
+
+        /* ====================================================
+           OVERALL ANALYSIS
+           ==================================================== */
+
+        .analysis-box {
+
+            background: #eff6ff;
+
+            border-left: 5px solid #2563eb;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            line-height: 1.8;
+        }
+
+
+        .analysis-good {
+
+            color: #059669;
+
+            font-weight: bold;
+        }
+
+
+        .analysis-medium {
+
+            color: #d97706;
+
+            font-weight: bold;
+        }
+
+
+        .analysis-low {
+
+            color: #ea580c;
+
+            font-weight: bold;
+        }
+
+
+        /* ====================================================
+           ATS KEYWORD ANALYSIS
+           ==================================================== */
+
+        .keyword-section {
+
+            margin-top: 25px;
+        }
+
+
+        .keyword-section h3 {
+
+            margin-bottom: 12px;
+        }
+
+
+        .score-section {
+
+            margin-top: 15px;
+        }
+
+
+        .ats-score {
+
+            font-size: 32px;
+
+            font-weight: bold;
+
+            color: #2563eb;
+
+            margin-top: 8px;
+        }
+
+
+        /* ====================================================
+           ATS PROGRESS BAR
+           ==================================================== */
+
+        .ats-progress-container {
+
+            width: 100%;
+
+            height: 18px;
+
+            background: #e5e7eb;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            margin-top: 15px;
+        }
+
+
+        .ats-progress-bar {
+
+            height: 100%;
+
+            width: 0%;
+
+            background: #2563eb;
+
+            border-radius: 20px;
+
+            transition: width 0.8s ease;
+        }
+
+
+        /* ====================================================
+           MOBILE RESPONSIVE
+           ==================================================== */
+
+        @media (max-width: 650px) {
+
+            .container {
+
+                width: 94%;
+
+                margin: 25px auto;
+            }
+
+
+            .card {
+
+                padding: 22px;
+            }
+
+
+            .score,
+            .match {
+
+                font-size: 40px;
+            }
+
+
+            .overall-score {
+
+                font-size: 48px;
+            }
+
+
+            .score-label {
+
+                font-size: 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- ====================================================
+         BACK BUTTON
+         ==================================================== -->
+
+    <a href="/" class="back-button">
+
+        ← Analyze Another Resume
+
+    </a>
+
+
+    <!-- ====================================================
+         HEADER
+         ==================================================== -->
+
+    <div class="header">
+
+        <h1>
+            AI Resume Intelligence
+        </h1>
+
+        <p>
+            Your resume has been analyzed successfully.
+        </p>
+
+    </div>
+
+
+    <!-- ====================================================
+     OVERALL SCORE
+     ==================================================== -->
+
+<div class="card overall-card">
+
+    <h2>
+        Overall Resume Evaluation
+    </h2>
+
+    <div class="overall-score">
+
+        {{ overall_score }}%
+
+    </div>
+
+    <div class="resume-rating">
+
+        {{ resume_rating }}
+
+    </div>
+
+    <div class="overall-progress-container">
+
+        <div
+            class="overall-progress-bar"
+            data-score="{{ overall_score }}">
+        </div>
+
+    </div>
+
+    <p>
+    {% if overall_score >= 80 %}
+        Your resume is strongly aligned with the selected job.
+    {% elif overall_score >= 60 %}
+        Your resume is reasonably aligned with the selected job, but some improvements are recommended.
+    {% elif overall_score >= 40 %}
+        Your resume has a moderate match with the selected job. Some improvements are recommended.
+    {% else %}
+        Your resume needs significant improvement to better match the selected job.
+    {% endif %}
+</p>
+<a
+    href="{{ url_for('main.download_report', filename=pdf_filename) }}"
+    class="download-report-btn"
+>
+    📄 Download Analysis Report
+</a>
+<a
+    href="{{ url_for('main.dashboard') }}"
+    class="dashboard-btn"
+>
+    📊 View Analysis Dashboard
+</a>
+
+</div>
+
+
+<!-- ====================================================
+     AI CANDIDATE PROFILE
+     ==================================================== -->
+
+<div class="card">
+
+    <h2>
+        AI Candidate Profile
+    </h2>
+
+    {% if candidate_profile %}
+
+        <div class="candidate-profile">
+            {{ candidate_profile }}
+        </div>
+
+    {% else %}
+
+        <p>
+            Candidate profile could not be generated.
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+        
+
+    <!-- ====================================================
+         RESUME SCORE
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Resume Score
+        </h2>
+
+
+        <div class="score">
+
+            {{ resume_score }} / 100
+
+        </div>
+
+    </div>
+
+
+    <!-- ====================================================
+         RESUME SCORE BREAKDOWN
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Resume Score Breakdown
+        </h2>
+
+
+        {% if score_breakdown %}
+
+            {% for category, value in score_breakdown.items() %}
+
+                <div class="score-row">
+
+                    <div class="score-label">
+
+                        <span>
+                            {{ category }}
+                        </span>
+
+                        <span>
+                            {{ value }} points
+                        </span>
+
+                    </div>
+
+
+                    <div class="score-bar">
+
+                        <div
+                            class="score-fill"
+                            data-value="{{ value }}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <p>
+                Score breakdown is not available.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ====================================================
+         JOB MATCH SCORE
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Job Match Score
+        </h2>
+
+
+        <div class="match">
+
+            {{ job_match.get("match_score", 0) }}%
+
+        </div>
+
+
+        <div class="progress-container">
+
+            <div
+                class="progress-bar"
+                data-score="{{ job_match.get('match_score', 0) }}">
+            </div>
+
+        </div>
+
+
+        {% set match_score = job_match.get("match_score", 0) %}
+
+
+        <div class="match-status">
+
+            {% if match_score >= 80 %}
+
+                Excellent Match
+
+            {% elif match_score >= 60 %}
+
+                Good Match
+
+            {% elif match_score >= 40 %}
+
+                Moderate Match
+
+            {% else %}
+
+                Low Match
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="stats">
+
+            <p>
+
+                <strong>Required Skills:</strong>
+
+                {{ job_match.get("required_skills", [])|length }}
+
+            </p>
+
+
+            <p>
+
+                <strong>Matched Skills:</strong>
+
+                {{ job_match.get("matched_skills", [])|length }}
+
+            </p>
+
+
+            <p>
+
+                <strong>Missing Skills:</strong>
+
+                {{ job_match.get("missing_skills", [])|length }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ====================================================
+         OVERALL ANALYSIS
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Overall Analysis
+        </h2>
+
+
+        <div class="analysis-box">
+
+            <p>
+
+                Your resume received a score of
+
+                <strong>
+                    {{ resume_score }}/100
+                </strong>.
+
+            </p>
+
+
+            <p>
+
+                Your current job match score is
+
+                <strong>
+                    {{ job_match.get("match_score", 0) }}%
+                </strong>.
+
+            </p>
+
+
+            {% if match_score >= 80 %}
+
+                <p class="analysis-good">
+
+                    Your resume has an excellent match
+                    with this job.
+
+                </p>
+
+
+            {% elif match_score >= 60 %}
+
+                <p class="analysis-good">
+
+                    Your resume has a good match with this job.
+
+                    Consider improving the missing skills
+                    for an even stronger match.
+
+                </p>
+
+
+            {% elif match_score >= 40 %}
+
+                <p class="analysis-medium">
+
+                    Your resume has a moderate match
+                    with this job.
+
+                    Consider developing the missing skills.
+
+                </p>
+
+
+            {% else %}
+
+                <p class="analysis-low">
+
+                    Your resume has a low match with this job.
+
+                    Consider developing the missing skills.
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ====================================================
+         MATCHED SKILLS
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Matched Skills
+        </h2>
+
+
+        {% if job_match.get("matched_skills") %}
+
+            {% for skill in job_match.get("matched_skills", []) %}
+
+                <span class="skill">
+
+                    {{ skill }}
+
+                </span>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <p>
+                No matching skills found.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ====================================================
+         MISSING SKILLS
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Missing Skills
+        </h2>
+
+
+        {% if job_match.get("missing_skills") %}
+
+            {% for skill in job_match.get("missing_skills", []) %}
+
+                <span class="skill missing">
+
+                    {{ skill }}
+
+                </span>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <p>
+                No missing skills. Great match!
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ====================================================
+         SKILL GAP ANALYSIS
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Skill Gap Analysis
+        </h2>
+
+
+        {% if skill_gap %}
+
+            {% for item in skill_gap %}
+
+                {% if item is mapping %}
+
+                    <div class="gap">
+
+                        <strong>
+
+                            {{ item.get(
+                                "skill",
+                                "Unknown Skill"
+                            ) }}
+
+                        </strong>
+
+
+                        <br><br>
+
+
+                        <strong>
+                            Priority:
+                        </strong>
+
+
+                        {{ item.get(
+                            "priority",
+                            "Medium"
+                        ) }}
+
+
+                        <br><br>
+
+
+                        {{ item.get(
+                            "reason",
+                            ""
+                        ) }}
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <p>
+                No skill gaps found.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ====================================================
+         JOB-SPECIFIC RECOMMENDATIONS
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Job-Specific Recommendations
+        </h2>
+
+
+        {% if job_recommendations %}
+
+            {% for recommendation in job_recommendations %}
+
+                <div class="job-recommendation">
+
+                    <strong>
+                        Recommendation:
+                    </strong>
+
+                    {{ recommendation }}
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <p>
+                No additional job-specific recommendations.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ====================================================
+         ATS KEYWORD ANALYSIS
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            ATS Keyword Analysis
+        </h2>
+
+
+        <div class="score-section">
+
+            <h3>
+                ATS Score
+            </h3>
+
+
+            <div class="ats-score">
+
+                {{ ats_analysis.get("ats_score", 0) }}%
+
+            </div>
+
+
+            <div class="ats-progress-container">
+
+                <div
+                    class="ats-progress-bar"
+                    data-score="{{ ats_analysis.get('ats_score', 0) }}">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="keyword-section">
+
+            <h3>
+                Found Keywords
+            </h3>
+
+
+            {% if ats_analysis.get("found_keywords") %}
+
+                <div class="skills-list">
+
+                    {% for keyword in ats_analysis.get("found_keywords", []) %}
+
+                        <span class="skill found">
+
+                            {{ keyword }}
+
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+
+            {% else %}
+
+                <p>
+                    No matching keywords found.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="keyword-section">
+
+            <h3>
+                Missing Keywords
+            </h3>
+
+
+            {% if ats_analysis.get("missing_keywords") %}
+
+                <div class="skills-list">
+
+                    {% for keyword in ats_analysis.get("missing_keywords", []) %}
+
+                        <span class="skill missing">
+
+                            {{ keyword }}
+
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+
+            {% else %}
+
+                <p>
+                    No important keywords are missing.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="keyword-section">
+
+            <h3>
+                ATS Recommendations
+            </h3>
+
+
+            {% if ats_analysis.get("ats_recommendations") %}
+
+                {% for recommendation in ats_analysis.get("ats_recommendations", []) %}
+
+                    <div class="recommendation">
+
+                        {{ recommendation }}
+
+                    </div>
+
+                {% endfor %}
+
+
+            {% else %}
+
+                <p>
+                    No ATS recommendations available.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ====================================================
+         RESUME SECTIONS
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Resume Sections
+        </h2>
+
+
+        <ul>
+
+            {% for section, present in sections.items() %}
+
+                <li>
+
+                    <strong>
+                        {{ section|title }}:
+                    </strong>
+
+
+                    {% if present %}
+
+                        <span class="present">
+                            Present
+                        </span>
+
+                    {% else %}
+
+                        <span class="not-present">
+                            Missing
+                        </span>
+
+                    {% endif %}
+
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+
+    <!-- ====================================================
+         DETECTED SKILLS
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Detected Skills
+        </h2>
+
+
+        {% if detected_skills %}
+
+            {% for skill in detected_skills %}
+
+                <span class="skill">
+
+                    {{ skill }}
+
+                </span>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <p>
+                No technical skills detected.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ====================================================
+         RESUME STRENGTHS
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Resume Strengths
+        </h2>
+
+
+        {% if resume_strengths %}
+
+            {% for strength in resume_strengths %}
+
+                <div class="recommendation">
+
+                    {{ strength }}
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <p>
+                No specific strengths detected.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ====================================================
+         RESUME IMPROVEMENT SUGGESTIONS
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Resume Improvement Suggestions
+        </h2>
+
+
+        {% if resume_improvements %}
+
+            {% for improvement in resume_improvements %}
+
+                <div class="improvement">
+
+                    <h3>
+                        {{ improvement.get(
+                            "title",
+                            "Suggestion"
+                        ) }}
+                    </h3>
+
+
+                    <p>
+                        {{ improvement.get(
+                            "description",
+                            ""
+                        ) }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <p>
+                No additional improvement suggestions.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ====================================================
+         GENERAL RECOMMENDATIONS
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Recommendations
+        </h2>
+
+
+        {% if recommendations %}
+
+            {% for recommendation in recommendations %}
+
+                <div class="recommendation">
+
+                    {{ recommendation }}
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <p>
+                No recommendations available.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ====================================================
+         EXTRACTED RESUME TEXT
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Extracted Resume Text
+        </h2>
+
+
+        <pre>{{ resume_text }}</pre>
+
+    </div>
+
+
+    <!-- ====================================================
+         FOOTER
+         ==================================================== -->
+
+    <div class="header"
+         style="text-align: center;">
+
+        <p>
+            AI Resume Intelligence System
+        </p>
+
+    </div>
+
+
+</div>
+
+
+<!-- ========================================================
+     JAVASCRIPT
+     ======================================================== -->
+
+
+<!-- OVERALL SCORE PROGRESS BAR -->
+
+<script>
+
+    const overallProgressBar =
+        document.querySelector(
+            ".overall-progress-bar"
+        );
+
+
+    if (overallProgressBar) {
+
+        const overallScore =
+            overallProgressBar.getAttribute(
+                "data-score"
+            );
+
+
+        overallProgressBar.style.width =
+            overallScore + "%";
+
+    }
+
+</script>
+
+
+<!-- ========================================================
+     JOB MATCH PROGRESS BAR
+     ======================================================== -->
+
+<script>
+
+    const progressBar =
+        document.querySelector(
+            ".progress-bar"
+        );
+
+
+    if (progressBar) {
+
+        const score =
+            progressBar.getAttribute(
+                "data-score"
+            );
+
+
+        progressBar.style.width =
+            score + "%";
+
+    }
+
+</script>
+
+
+<!-- ========================================================
+     ATS PROGRESS BAR
+     ======================================================== -->
+
+<script>
+
+    const atsProgressBar =
+        document.querySelector(
+            ".ats-progress-bar"
+        );
+
+
+    if (atsProgressBar) {
+
+        const atsScore =
+            atsProgressBar.getAttribute(
+                "data-score"
+            );
+
+
+        atsProgressBar.style.width =
+            atsScore + "%";
+
+    }
+
+</script>
+
+
+<!-- ========================================================
+     RESUME SCORE BREAKDOWN BARS
+     ======================================================== -->
+
+<script>
+
+    const scoreFills =
+        document.querySelectorAll(
+            ".score-fill"
+        );
+
+
+    scoreFills.forEach(function(fill) {
+
+        const value =
+            parseFloat(
+                fill.getAttribute("data-value")
+            );
+
+
+        const percentage =
+            Math.min(
+                (value / 25) * 100,
+                100
+            );
+
+
+        fill.style.width =
+            percentage + "%";
+
+    });
+
+</script>
+
+
+</body>
+
+</html>

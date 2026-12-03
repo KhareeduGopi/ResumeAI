@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Intelligence</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #6b7280;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: #f9fafb;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            resize: vertical;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+        }
+
+        textarea:focus,
+        input[type="file"]:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .hint {
+            margin-top: 7px;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        /* FEATURES */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .feature h3 {
+            margin-top: 0;
+            color: #1d4ed8;
+        }
+
+        .feature p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* RESULTS */
+
+        .result-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .result-card h2 {
+            color: #1d4ed8;
+            margin-top: 0;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 12px;
+        }
+
+        .success-message {
+            font-size: 18px;
+            color: #047857;
+            font-weight: bold;
+        }
+
+        .score {
+            font-size: 56px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-top: 15px;
+        }
+
+        .job-score {
+            font-size: 56px;
+            font-weight: bold;
+            color: #059669;
+            margin-top: 15px;
+        }
+
+        .stats {
+            margin-top: 20px;
+            font-size: 17px;
+            line-height: 2;
+        }
+
+        .stats strong {
+            color: #111827;
+        }
+
+        .skill-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 15px 0 0 0;
+        }
+
+        .skill-list li {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 8px 14px;
+            margin: 5px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .missing-list li {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        .section-list {
+            padding-left: 20px;
+        }
+
+        .section-list li {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .recommendations {
+            padding-left: 20px;
+        }
+
+        .recommendations li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .gap-list {
+            padding-left: 20px;
+        }
+
+        .gap-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+            border-radius: 6px;
+        }
+
+        .gap-item strong {
+            color: #1d4ed8;
+        }
+
+        .resume-text {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #6b7280;
+            font-size: 13px;
+            padding-bottom: 30px;
+        }
+
+        @media (max-width: 650px) {
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .card,
+            .result-card {
+                padding: 22px;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .score,
+            .job-score {
+                font-size: 42px;
+            }
+
+        }
+        /* ====================================================
+   LOGIN / REGISTER BUTTONS
+   ==================================================== */
+
+.auth-buttons {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+
+.auth-buttons a {
+
+    display: inline-block;
+
+    padding: 10px 20px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+
+.auth-buttons .login-btn {
+
+    background: white;
+
+    color: #2563eb;
+
+    border: 2px solid #2563eb;
+}
+
+
+.auth-buttons .login-btn:hover {
+
+    background: #eff6ff;
+}
+
+
+.auth-buttons .register-btn {
+
+    background: #2563eb;
+
+    color: white;
+
+    border: 2px solid #2563eb;
+}
+
+
+.auth-buttons .register-btn:hover {
+
+    background: #1d4ed8;
+}
+/* ================= ERROR MESSAGE ================= */
+
+.error-message {
+    display: none;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* ================= LOADING MESSAGE ================= */
+
+.loading-message {
+    display: none;
+    margin-top: 15px;
+    color: #2563eb;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+    </style>
+
+</head>
+
+
+<body>
+    <!-- ====================================================
+     AUTHENTICATION NAVIGATION
+     ==================================================== -->
+
+<div class="auth-buttons">
+
+    <a
+        href="{{ url_for('main.login') }}"
+        class="login-btn"
+    >
+        Login
+    </a>
+
+    <a
+        href="{{ url_for('main.register') }}"
+        class="register-btn"
+    >
+        Register
+    </a>
+
+</div>
+
+<div class="container">
+
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="header">
+
+        <h1>
+            AI Resume Intelligence
+        </h1>
+
+        <p>
+            Analyze your resume and compare it with a target job.
+        </p>
+
+    </div>
+
+
+    <!-- ================= UPLOAD FORM ================= -->
+
+    <div class="card">
+
+    <form
+    action="/upload"
+    method="POST"
+    enctype="multipart/form-data"
+    id="resume-form"
+    novalidate
+>
+
+        <div id="error-message" class="error-message"></div>
+
+            <!-- RESUME -->
+
+            <div class="form-group">
+
+                <label for="resume">
+                    Choose Resume PDF
+                </label>
+
+                <input
+    type="file"
+    id="resume"
+    name="resume"
+    accept=".pdf"
+>
+
+                <div class="hint">
+                    Upload your resume in PDF format.
+                </div>
+
+            </div>
+
+
+            <!-- JOB DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="job_description">
+                    Job Description
+                </label>
+
+                <textarea
+                    id="job_description"
+                    name="job_description"
+                    rows="12"
+                    placeholder="Paste the job description here..."
+                ></textarea>
+
+                <div class="hint">
+                    Paste the complete job description to calculate
+                    your job match score and identify missing skills.
+                </div>
+
+            </div>
+
+
+            <!-- BUTTON -->
+
+            <div class="button-container">
+
+    <button
+        type="submit"
+        id="analyze-button"
+    >
+        Analyze Resume
+    </button>
+
+    <div
+        id="loading-message"
+        class="loading-message"
+    >
+        🔄 Analyzing your resume... Please wait.
+    </div>
+
+</div>
+
+        </form>
+
+
+        <!-- ================= FEATURES ================= -->
+
+        <div class="features">
+
+            <div class="feature">
+
+                <h3>
+                    Resume Score
+                </h3>
+
+                <p>
+                    Analyzes important sections of your resume
+                    and generates an overall resume score.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>
+                    Skill Detection
+                </h3>
+
+                <p>
+                    Automatically identifies technical skills
+                    mentioned in your resume.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>
+                    Job Matching
+                </h3>
+
+                <p>
+                    Compares your resume skills with the
+                    requirements of a target job.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>
+                    Skill Gap Analysis
+                </h3>
+
+                <p>
+                    Identifies missing skills and explains
+                    which skills you should learn.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!--                ANALYSIS RESULTS                   -->
+    <!-- ================================================= -->
+
+
+    {% if resume_score is defined or job_match is defined %}
+
+
+    <!-- SUCCESS MESSAGE -->
+
+    <div class="result-card">
+
+        <p class="success-message">
+            Your resume has been analyzed successfully.
+        </p>
+
+    </div>
+
+
+    <!-- ================= RESUME SCORE ================= -->
+
+    {% if resume_score is defined %}
+
+    <div class="result-card">
+
+        <h2>
+            Resume Score
+        </h2>
+
+        <div class="score">
+            {{ resume_score }} / 100
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================= JOB MATCH SCORE ================= -->
+
+    {% if job_match is defined and job_match %}
+
+    <div class="result-card">
+
+        <h2>
+            Job Match Score
+        </h2>
+
+        <div class="job-score">
+            {{ job_match.match_score }}%
+        </div>
+
+
+        <div class="stats">
+
+            <p>
+                <strong>Required Skills:</strong>
+                {{ job_match.required_skills | length }}
+            </p>
+
+            <p>
+                <strong>Matched Skills:</strong>
+                {{ job_match.matched_skills | length }}
+            </p>
+
+            <p>
+                <strong>Missing Skills:</strong>
+                {{ job_match.missing_skills | length }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MATCHED SKILLS ================= -->
+
+    <div class="result-card">
+
+        <h2>
+            Matched Skills
+        </h2>
+
+        {% if job_match.matched_skills %}
+
+        <ul class="skill-list">
+
+            {% for skill in job_match.matched_skills %}
+
+            <li>
+                {{ skill }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% else %}
+
+        <p>
+            No matched skills found.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ================= MISSING SKILLS ================= -->
+
+    <div class="result-card">
+
+        <h2>
+            Missing Skills
+        </h2>
+
+        {% if job_match.missing_skills %}
+
+        <ul class="skill-list missing-list">
+
+            {% for skill in job_match.missing_skills %}
+
+            <li>
+                {{ skill }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% else %}
+
+        <p>
+            No missing skills. Excellent job match!
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================= RESUME SECTIONS ================= -->
+
+    {% if resume_sections is defined and resume_sections %}
+
+    <div class="result-card">
+
+        <h2>
+            Resume Sections
+        </h2>
+
+        <ul class="section-list">
+
+            {% for section, status in resume_sections.items() %}
+
+            <li>
+
+                <strong>
+                    {{ section }}:
+                </strong>
+
+                {% if status %}
+                    Present
+                {% else %}
+                    Missing
+                {% endif %}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================= DETECTED SKILLS ================= -->
+
+    {% if detected_skills is defined and detected_skills %}
+
+    <div class="result-card">
+
+        <h2>
+            Detected Skills
+        </h2>
+
+        <ul class="skill-list">
+
+            {% for skill in detected_skills %}
+
+            <li>
+                {{ skill }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================= SKILL GAP ANALYSIS ================= -->
+
+    {% if skill_gap is defined and skill_gap %}
+
+    <div class="result-card">
+
+        <h2>
+            Skill Gap Analysis
+        </h2>
+
+        <ul class="gap-list">
+
+            {% for gap in skill_gap %}
+
+            <li class="gap-item">
+
+                {% if gap is mapping %}
+
+                    <strong>
+                        {{ gap.get('skill', 'Unknown Skill') }}
+                    </strong>
+
+                    {% if gap.get('priority') %}
+                        — Priority:
+                        <strong>
+                            {{ gap.get('priority') }}
+                        </strong>
+                    {% endif %}
+
+                    {% if gap.get('reason') %}
+                        <br>
+                        {{ gap.get('reason') }}
+                    {% endif %}
+
+                {% else %}
+
+                    {{ gap }}
+
+                {% endif %}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================= RECOMMENDATIONS ================= -->
+
+    {% if recommendations is defined and recommendations %}
+
+    <div class="result-card">
+
+        <h2>
+            Recommendations
+        </h2>
+
+        <ul class="recommendations">
+
+            {% for recommendation in recommendations %}
+
+            <li>
+                {{ recommendation }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================= EXTRACTED RESUME TEXT ================= -->
+
+    {% if resume_text is defined and resume_text %}
+
+    <div class="result-card">
+
+        <h2>
+            Extracted Resume Text
+        </h2>
+
+        <div class="resume-text">
+            {{ resume_text }}
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    {% endif %}
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <div class="footer">
+
+        AI Resume Intelligence System
+
+    </div>
+
+
+</div>
+</div>
+
+<script>
+
+const form =
+    document.getElementById("resume-form");
+
+const resumeInput =
+    document.getElementById("resume");
+
+const jobDescription =
+    document.getElementById("job_description");
+
+const errorMessage =
+    document.getElementById("error-message");
+
+const analyzeButton =
+    document.getElementById("analyze-button");
+
+const loadingMessage =
+    document.getElementById("loading-message");
+
+
+function showError(message) {
+
+    errorMessage.textContent = message;
+
+    errorMessage.style.display = "block";
+
+    errorMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+
+function clearError() {
+
+    errorMessage.textContent = "";
+
+    errorMessage.style.display = "none";
+}
+
+
+form.addEventListener(
+    "submit",
+    function(event) {
+
+        clearError();
+
+        /* ================= CHECK PDF ================= */
+
+        if (!resumeInput.files.length) {
+
+            event.preventDefault();
+
+            showError(
+                "⚠️ Please select a PDF resume before analyzing."
+            );
+
+            return;
+        }
+
+
+        const file =
+            resumeInput.files[0];
+
+
+        /* ================= CHECK FILE TYPE ================= */
+
+        if (
+            !file.name
+                .toLowerCase()
+                .endsWith(".pdf")
+        ) {
+
+            event.preventDefault();
+
+            showError(
+                "⚠️ Only PDF resume files are allowed."
+            );
+
+            return;
+        }
+
+
+        /* ================= CHECK FILE SIZE ================= */
+
+        const maxSize =
+            5 * 1024 * 1024;
+
+        if (file.size > maxSize) {
+
+            event.preventDefault();
+
+            showError(
+                "⚠️ File is too large. Please upload a PDF smaller than 5 MB."
+            );
+
+            return;
+        }
+
+
+        /* ================= CHECK JOB DESCRIPTION ================= */
+
+        if (!jobDescription.value.trim()) {
+
+            event.preventDefault();
+
+            showError(
+                "⚠️ Please enter a job description."
+            );
+
+            return;
+        }
+
+
+        /* ================= LOADING ================= */
+
+        analyzeButton.disabled = true;
+
+        analyzeButton.textContent =
+            "Analyzing...";
+
+        loadingMessage.style.display =
+            "block";
+
+    }
+);
+
+
+/* ================= CLEAR ERROR WHEN USER SELECTS FILE ================= */
+
+resumeInput.addEventListener(
+    "change",
+    function() {
+
+        clearError();
+
+    }
+);
+
+
+/* ================= CLEAR ERROR WHEN USER TYPES JOB DESCRIPTION ================= */
+
+jobDescription.addEventListener(
+    "input",
+    function() {
+
+        clearError();
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
